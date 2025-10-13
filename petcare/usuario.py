@@ -2,7 +2,6 @@ from datetime import date
 from typing import List
 
 from petcare.mascota import Mascota
-from petcare.resena import Reseña
 
 
 class Usuario:
@@ -21,7 +20,7 @@ class Usuario:
 class Cliente(Usuario):
     def __init__(self, nombre: str, email: str, contraseña: str):
         super().__init__(nombre, email, contraseña)
-        self.mascotas: List[Mascota] = []
+        self.mascotas: List['Mascota'] = []
 
     def registrar_mascota(self, mascota):
         pass
@@ -32,6 +31,9 @@ class Cliente(Usuario):
     def crear_reserva(self, cuidador, mascota, fecha_inicio, fecha_fin):
         pass
 
+    def dejar_resena(self, cuidador, puntaje: int, comentario: str = ""):
+        pass
+
 
 class Cuidador(Usuario):
     def __init__(self, nombre: str, email: str, contraseña: str, descripcion: str = ""):
@@ -40,7 +42,7 @@ class Cuidador(Usuario):
         self.servicios: List[str] = []
         self.tarifas = {}
         self.disponibilidad = []
-        self.reseñas: List[Reseña] = []
+        self.reseñas: List[Resena] = []
 
     def actualizar_perfil(self, descripcion: str, servicios: List[str], tarifas: dict):
         pass
@@ -49,4 +51,15 @@ class Cuidador(Usuario):
         pass
 
     def rechazar_reserva(self, reserva):
+        pass
+
+
+class Resena:
+    def __init__(self, cliente: Cliente, cuidador: Cuidador, puntaje: int, comentario: str = ""):
+        self.cliente = cliente
+        self.cuidador = cuidador
+        self.puntaje = puntaje
+        self.comentario = comentario
+
+    def mostrar(self):
         pass
