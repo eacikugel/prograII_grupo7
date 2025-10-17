@@ -2,6 +2,7 @@ from datetime import date
 from typing import List
 
 from petcare.mascota import Mascota
+from petcare.resena import Resena
 
 
 class Usuario:
@@ -54,12 +55,3 @@ class Cuidador(Usuario):
         pass
 
 
-class Resena:
-    def __init__(self, cliente: Cliente, cuidador: Cuidador, puntaje: int, comentario: str = ""):
-        self.cliente = cliente
-        self.cuidador = cuidador
-        self.puntaje = puntaje
-        self.comentario = comentario
-
-    def mostrar(self):
-        pass

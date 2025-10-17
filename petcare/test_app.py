@@ -5,6 +5,7 @@ from datetime import date
 from petcare.mascota import Mascota
 from petcare.usuario import Cliente, Cuidador
 from petcare.reserva import Reserva
+from petcare.resena import Resena
 
 
 def test_creacion_cliente_y_mascota():
@@ -35,3 +36,14 @@ def test_crear_reserva():
     assert reserva.mascota == mascota
 
 
+
+def test_crear_resena():
+    cliente = Cliente("Camilo", "camilogonzales@mail.com", "12345678")
+    cuidador = Cuidador("Sofi", "sofi@mail.com", "abcd1234", "Amo a los animales")
+    resena = Resena(cliente, cuidador, 5, "Excelente cuidado")
+
+    assert isinstance(resena, Resena)
+    assert resena.puntaje == 5
+    assert resena.comentario == "Excelente cuidado"
+    assert resena.cliente == cliente
+    assert resena.cuidador == cuidador
